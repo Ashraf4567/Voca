@@ -1,5 +1,6 @@
 package com.example.voca.feature.auth.data
 
+import android.util.Log
 import com.example.voca.core.domain.util.Result
 import com.example.voca.feature.auth.data.model.User
 import com.example.voca.feature.auth.domain.AuthRepository
@@ -30,6 +31,8 @@ class AuthRepositoryImpl(
                 }
                 val supabaseUser = supabaseClient.auth.currentUserOrNull()
                 if (supabaseUser != null) {
+//                    supabaseClient.auth.currentSessionOrNull()
+//                        ?.let { supabaseClient.auth.sessionManager.saveSession(it) }
                     Result.Success(supabaseUser)
                 } else {
                     Result.Error(Exception("User not found"))
@@ -42,10 +45,9 @@ class AuthRepositoryImpl(
 
     }
 
-    override fun checkAuthenticationStatus(): Flow<SessionStatus> = flow {
-        supabaseClient.auth.sessionStatus.collect{sessionStatus ->
-            emit(sessionStatus)
-        }
+    override suspend fun checkAuthenticationStatus(): Boolean {
+        val isAuthenticated = supabaseClient.auth.sessionManager.loadSession()
+        return isAuthenticated != null
     }
 
     override suspend fun signOut(): Boolean {

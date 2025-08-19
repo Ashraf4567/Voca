@@ -8,6 +8,7 @@ fun VoiceNoteEntity.toVoiceNote(): VoiceNote {
     return VoiceNote(
         id = id,
         title = title,
+        userId = userId,
         audioFilePath = audioFilePath,
         description = description,
         aiSummary = aiSummary,
@@ -22,6 +23,7 @@ fun VoiceNote.toVoiceNoteDao(): VoiceNoteEntity {
     return VoiceNoteEntity(
         id = id,
         title = title,
+        userId = userId,
         audioFilePath = audioFilePath,
         description = description,
         aiSummary = aiSummary,

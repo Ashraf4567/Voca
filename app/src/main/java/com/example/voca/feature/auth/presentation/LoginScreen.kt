@@ -1,6 +1,6 @@
 package com.example.voca.feature.auth.presentation
 
-import android.app.Activity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,13 +16,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.voca.core.presentation.components.VocaTextFieldAnimated
 import com.example.voca.feature.auth.presentation.components.GoogleSignInButton
 import com.example.voca.feature.auth.presentation.components.VocaLoginButton
@@ -36,7 +34,7 @@ fun LoginScreen(
     val loginViewModel: LoginViewModel = koinViewModel()
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    val activity = LocalContext.current as Activity
+    val activity = LocalActivity.current
 
     Column(
         modifier = modifier
@@ -104,7 +102,9 @@ fun LoginScreen(
         )
         Spacer(modifier = Modifier.height(16.dp))
         GoogleSignInButton{
-            loginViewModel.signInWithGoogle(activity)
+            if (activity != null) {
+                loginViewModel.signInWithGoogle(activity)
+            }
         }
     }
 }

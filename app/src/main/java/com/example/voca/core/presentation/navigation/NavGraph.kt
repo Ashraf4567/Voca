@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.voca.core.presentation.components.SplashScreen
 import com.example.voca.feature.auth.presentation.LoginScreen
 import com.example.voca.feature.home.presentation.HomeScreen
 
@@ -24,12 +25,23 @@ fun VocaNavGraph(
         startDestination = startDestination
     ) {
 
-        composable<LoginScreen> {
-            LoginScreen()
-        }
-
         composable<HomeScreen> {
             HomeScreen()
+        }
+
+        composable<SplashScreen> {
+            SplashScreen(
+                onNavigateToHome = {
+                    navController.navigate(HomeScreen) {
+                        popUpTo(SplashScreen) { inclusive = true }
+                    }
+                },
+                onNavigateToLogin = {
+                    navController.navigate(LoginScreen){
+                        popUpTo(SplashScreen) { inclusive = true }
+                    }
+                }
+            )
         }
     }
 }

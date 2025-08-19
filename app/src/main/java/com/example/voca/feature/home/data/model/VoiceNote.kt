@@ -5,6 +5,7 @@ import java.util.UUID
 
 data class VoiceNote(
     val id: String = UUID.randomUUID().toString(),
+    val userId: String,
     val title: String,
     val audioFilePath: String,
     val description: String?,

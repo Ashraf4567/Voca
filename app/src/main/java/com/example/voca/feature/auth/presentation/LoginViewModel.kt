@@ -23,7 +23,6 @@ class LoginViewModel(
             googleSignInUseCase(activity)
                 .onSuccess {supabaseUser ->
                     val user = userMapper.mapToUser(supabaseUser)
-                    Log.d("LoginViewModel", "signInWithGoogle Success: $user")
                 }.onError {
                     Log.d("LoginViewModel", "signInWithGoogle Error: ${it.message}")
                 }

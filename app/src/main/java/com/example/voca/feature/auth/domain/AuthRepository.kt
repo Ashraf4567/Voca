@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface AuthRepository {
     suspend fun signInWithGoogle(googleIdToken: String, nonce: String): Result<UserInfo>
-    fun checkAuthenticationStatus(): Flow<SessionStatus>
+    suspend fun checkAuthenticationStatus(): Boolean
     suspend fun signOut(): Boolean
     suspend fun saveUserProfile(user: User): Boolean
 

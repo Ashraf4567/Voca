@@ -9,6 +9,9 @@ object HomeScreen
 object LoginScreen
 
 @Serializable
+object SplashScreen
+
+@Serializable
 data class AddRecordScreen(
     val recordPath: String
 )

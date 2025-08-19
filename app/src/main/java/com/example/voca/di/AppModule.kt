@@ -2,7 +2,7 @@ package com.example.voca.di
 
 import androidx.room.Room
 import com.example.voca.BuildConfig
-import com.example.voca.MainViewModel
+import com.example.voca.SplashViewModel
 import com.example.voca.core.data.AppDatabase
 import com.example.voca.core.media.player.AndroidAudioPlayer
 import com.example.voca.core.media.player.AudioPlayer
@@ -62,6 +62,6 @@ val appModule = module {
     }
     factory { UserMapper() }
     viewModel { LoginViewModel(get() , get()) }
-    viewModel { MainViewModel(get()) }
+    viewModel { SplashViewModel(get()) }
 
 }

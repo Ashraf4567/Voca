@@ -55,6 +55,8 @@ class HomeViewModel(
                         createdAt = System.currentTimeMillis(),
                         updatedAt = System.currentTimeMillis(),
                         syncStatus = SyncStatus.PENDING_UPDATE,
+                        // TODO: Test id change later
+                        userId = "1235"
                     )
                 )
             }

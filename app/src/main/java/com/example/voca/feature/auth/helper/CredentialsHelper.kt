@@ -47,17 +47,14 @@ class CredentialsHelper {
             // return the id token
 
             val googleIdTokenCredential = GoogleIdTokenCredential.createFrom(result.credential.data)
-            Log.d("CredentialsHelper", "getGoogleIdToken: ${googleIdTokenCredential.idToken}")
             googleIdTokenCredential.idToken
 
         } catch (e: GetCredentialException) {
             e.printStackTrace()
-            Log.e("CredentialsHelper", "GetCredentialException: ${e.message}")
             null
         }
         catch (e: Exception) {
             e.printStackTrace()
-            Log.e("CredentialsHelper", "Unexpected error: ${e.message}")
             null
 
         }

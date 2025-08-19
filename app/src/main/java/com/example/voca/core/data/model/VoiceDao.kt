@@ -6,6 +6,7 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "voice_notes")
 data class VoiceNoteEntity(
     @PrimaryKey val id: String,
+    val userId: String,
     val title: String,
     val audioFilePath: String,
     val description: String?,
