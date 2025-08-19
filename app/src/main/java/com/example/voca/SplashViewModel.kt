@@ -30,7 +30,6 @@ class SplashViewModel(
 
     private fun checkAuthenticationStatus() {
         viewModelScope.launch(Dispatchers.IO) {
-            authRepository.checkAuthenticationStatus()
             val isAuth = authRepository.checkAuthenticationStatus()
             if (isAuth) {
                 _authState.update {

@@ -10,10 +10,10 @@ import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.IDToken
 import io.github.jan.supabase.auth.status.SessionStatus
 import io.github.jan.supabase.auth.user.UserInfo
+import io.github.jan.supabase.auth.user.UserSession
+import io.github.jan.supabase.exceptions.RestException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
 
 class AuthRepositoryImpl(
@@ -46,9 +46,18 @@ class AuthRepositoryImpl(
     }
 
     override suspend fun checkAuthenticationStatus(): Boolean {
-        val isAuthenticated = supabaseClient.auth.sessionManager.loadSession()
-        return isAuthenticated != null
+        try {
+            val currentToken = supabaseClient.auth.currentAccessTokenOrNull()
+            if (currentToken != null) {
+                supabaseClient.auth.refreshCurrentSession()
+            }
+            return true
+        } catch (e: RestException) {
+            return false
+        }
+
     }
+
 
     override suspend fun signOut(): Boolean {
         TODO("Not yet implemented")

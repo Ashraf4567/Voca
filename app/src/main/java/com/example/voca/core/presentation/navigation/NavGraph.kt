@@ -28,6 +28,15 @@ fun VocaNavGraph(
         composable<HomeScreen> {
             HomeScreen()
         }
+        composable<LoginScreen> {
+            LoginScreen(
+                onNavigateToHome = {
+                    navController.navigate(HomeScreen) {
+                        popUpTo(LoginScreen) { inclusive = true }
+                    }
+                }
+            )
+        }
 
         composable<SplashScreen> {
             SplashScreen(
