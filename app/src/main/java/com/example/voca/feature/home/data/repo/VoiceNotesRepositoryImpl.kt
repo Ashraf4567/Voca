@@ -17,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -55,57 +56,56 @@ class VoiceNotesRepositoryImpl(
     override fun insertVoiceNote(voiceNote: VoiceNote) = flow<VoiceNoteResult> {
         //dao.insertVoiceNote(voiceNote.toVoiceNoteDao())
         try {
-            withContext(ioDispatcher) {
 
-                val userId = voiceNote.userId
+            val userId = voiceNote.userId
 
-                val fileName = "${voiceNote.id}.mp3"
-                val remotePath = "$userId/$fileName"
+            val fileName = "${voiceNote.id}.mp3"
+            val remotePath = "$userId/$fileName"
 
-                val file = File(voiceNote.audioFilePath)
-                if (!file.exists()) {
-                    throw FileNotFoundException("File not found: ${file.absolutePath}")
-                }
-                supabaseClient.storage
-                    .from(bucket)
-                    .uploadAsFlow(
-                        remotePath,
-                        file.readBytes()
-                    ){
-                        upsert = false
-                    }.collect{
-                        when(it){
-                            is UploadStatus.Progress -> {
-                                emit(VoiceNoteResult.InProgress(it.totalBytesSend.toFloat() / it.contentLength * 100))
-                            }
-                            is UploadStatus.Success -> {
-                                val remoteUrl = supabaseClient
-                                    .storage
-                                    .from(bucket)
-                                    .authenticatedUrl(path = remotePath)
-                                dao
-                                    .insertVoiceNote(
-                                        voiceNote.copy(
-                                            remoteFilePath = remoteUrl,
-                                            syncStatus = SyncStatus.SYNCED
-                                        ).toVoiceNoteDao()
-                                    )
-                                emit(VoiceNoteResult.Success(remoteUrl))
-                            }
+            val file = File(voiceNote.audioFilePath)
+            if (!file.exists()) {
+                throw FileNotFoundException("File not found: ${file.absolutePath}")
+            }
+            supabaseClient.storage
+                .from(bucket)
+                .uploadAsFlow(
+                    remotePath,
+                    file.readBytes()
+                ) {
+                    upsert = false
+                }.collect {
+                    when (it) {
+                        is UploadStatus.Progress -> {
+                            emit(VoiceNoteResult.InProgress(it.totalBytesSend.toFloat() / it.contentLength * 100))
+                        }
+
+                        is UploadStatus.Success -> {
+                            val remoteUrl = supabaseClient
+                                .storage
+                                .from(bucket)
+                                .authenticatedUrl(path = remotePath)
+                            dao
+                                .insertVoiceNote(
+                                    voiceNote.copy(
+                                        remoteFilePath = remoteUrl,
+                                        syncStatus = SyncStatus.SYNCED
+                                    ).toVoiceNoteDao()
+                                )
+                            emit(VoiceNoteResult.Success(remoteUrl))
                         }
                     }
+                }
 
 
-            }
         } catch (e: Exception) {
             emit(VoiceNoteResult.Error(e))
             e.printStackTrace()
         }
-    }
+    }.flowOn(ioDispatcher)
 }
 
-sealed class VoiceNoteResult{
-    data class InProgress(val progress: Float): VoiceNoteResult()
-    data class Success(val response: String): VoiceNoteResult()
-    data class Error(val exception: Exception): VoiceNoteResult()
+sealed class VoiceNoteResult {
+    data class InProgress(val progress: Float) : VoiceNoteResult()
+    data class Success(val response: String) : VoiceNoteResult()
+    data class Error(val exception: Exception) : VoiceNoteResult()
 }
