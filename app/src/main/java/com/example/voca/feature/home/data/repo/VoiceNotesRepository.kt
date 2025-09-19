@@ -7,7 +7,7 @@ import java.io.File
 interface VoiceNotesRepository {
     fun getAllVoiceNotes(): Flow<List<VoiceNote>>
     suspend fun getVoiceNoteById(id: Int): VoiceNote?
-    suspend fun insertVoiceNote(voiceNote: VoiceNote)
+    fun insertVoiceNote(voiceNote: VoiceNote): Flow<VoiceNoteResult>
     fun getVoiceFile(): File
 
 }

@@ -8,6 +8,7 @@ data class VoiceNote(
     val userId: String,
     val title: String,
     val audioFilePath: String,
+    val remoteFilePath: String? = null,
     val description: String?,
     val aiSummary: String? = null,
     val createdAt: Long,

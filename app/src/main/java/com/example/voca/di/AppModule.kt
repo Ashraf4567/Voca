@@ -20,6 +20,8 @@ import com.example.voca.feature.home.presentation.HomeViewModel
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.createSupabaseClient
+import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.storage.Storage
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import org.koin.android.ext.koin.androidContext
@@ -32,7 +34,7 @@ val appModule = module {
     //room database
     single { Room.databaseBuilder(androidContext(), AppDatabase::class.java, "app_database").build() }
     single { get<AppDatabase>().voiceNotesDao() }
-    single<VoiceNotesRepository> { VoiceNotesRepositoryImpl(get(), get())  }
+    single<VoiceNotesRepository> { VoiceNotesRepositoryImpl(get(), get() , get() , get())  }
 
     single<SupabaseClient> {
         createSupabaseClient(
@@ -40,10 +42,12 @@ val appModule = module {
             supabaseKey = BuildConfig.SUPABASE_KEY
         ){
             install(Auth)
+            install(Postgrest)
+            install(Storage)
         }
     }
 
-    viewModel { HomeViewModel(get(), get()) }
+    viewModel { HomeViewModel(get(), get() , get()) }
     single<CoroutineDispatcher> { Dispatchers.IO }
     single<AuthRepository> {
         AuthRepositoryImpl(

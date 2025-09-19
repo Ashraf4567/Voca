@@ -91,6 +91,9 @@ dependencies {
     // supabase
     implementation(platform(libs.supabase.bom))
     implementation(libs.auth.kt)
+    implementation(libs.postgrest.kt)
+    implementation(libs.realtime.kt)
+    implementation(libs.storage.kt)
     implementation(libs.ktor.client.okhttp)
 
     implementation(libs.androidx.credentials)

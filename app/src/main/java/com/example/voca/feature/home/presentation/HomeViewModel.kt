@@ -3,8 +3,10 @@ package com.example.voca.feature.home.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.voca.core.media.recorder.AudioRecorder
+import com.example.voca.feature.auth.domain.AuthRepository
 import com.example.voca.feature.home.data.repo.VoiceNotesRepository
 import com.example.voca.feature.home.data.model.VoiceNote
+import com.example.voca.feature.home.data.repo.VoiceNoteResult
 import com.example.voca.util.SyncStatus
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,7 +17,8 @@ import java.io.File
 
 class HomeViewModel(
     private val audioRecorder: AudioRecorder,
-    private val voiceNotesRepository: VoiceNotesRepository
+    private val voiceNotesRepository: VoiceNotesRepository,
+    private val authRepository: AuthRepository
 ): ViewModel()  {
 
     private val _state = MutableStateFlow(HomeState())
@@ -55,10 +58,15 @@ class HomeViewModel(
                         createdAt = System.currentTimeMillis(),
                         updatedAt = System.currentTimeMillis(),
                         syncStatus = SyncStatus.PENDING_UPDATE,
-                        // TODO: Test id change later
-                        userId = "1235"
+                        userId = authRepository.getCurrentUser()?.id?:""
                     )
-                )
+                ).collect{result ->
+                    when(result){
+                        is VoiceNoteResult.Error ->{}
+                        is VoiceNoteResult.InProgress -> {}
+                        is VoiceNoteResult.Success -> {}
+                    }
+                }
             }
         }
         currentAudioFile = null

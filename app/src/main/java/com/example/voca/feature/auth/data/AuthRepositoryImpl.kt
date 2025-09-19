@@ -50,12 +50,18 @@ class AuthRepositoryImpl(
             val currentToken = supabaseClient.auth.currentAccessTokenOrNull()
             if (currentToken != null) {
                 supabaseClient.auth.refreshCurrentSession()
+                return true
+            } else {
+                return false
             }
-            return true
         } catch (e: RestException) {
             return false
         }
 
+    }
+
+    override fun getCurrentUser(): UserInfo? {
+        return supabaseClient.auth.currentUserOrNull()
     }
 
 

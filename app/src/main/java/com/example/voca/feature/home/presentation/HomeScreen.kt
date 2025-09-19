@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.voca.feature.home.presentation.components.EmptyListScreen
@@ -100,5 +101,51 @@ fun HomeScreen() {
                 )
             }
         }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Preview(showBackground = true)
+@Composable
+fun HomeScreenPreview() {
+    val blueWhiteGredient = listOf(
+        Color(0xFFEBF1F9),
+        Color(0xFF357AF5)
+    )
+    
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = Color(0xFFEBF1F9),
+        topBar = {
+            HomeTopBar()
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(
+                        brush = Brush.verticalGradient(
+                            colors = blueWhiteGredient,
+                        )
+                    ),
+                containerColor = Color.Transparent,
+                elevation = FloatingActionButtonDefaults.elevation(
+                    defaultElevation = 0.dp,
+                    pressedElevation = 0.dp,
+                    hoveredElevation = 0.dp,
+                    focusedElevation = 0.dp
+                ),
+                onClick = { /* Preview - no action */ }
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = null
+                )
+            }
+        }
+    ) { innerPadding ->
+        EmptyListScreen(
+            paddingValues = innerPadding
+        )
     }
 }
