@@ -1,5 +1,7 @@
 package com.example.voca.di
 
+import AddRecordViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.room.Room
 import com.example.voca.BuildConfig
 import com.example.voca.SplashViewModel
@@ -64,8 +66,13 @@ val appModule = module {
             credentialsHelper = get()
         )
     }
+    // saved state handle
+    single {
+        SavedStateHandle()
+    }
     factory { UserMapper() }
     viewModel { LoginViewModel(get() , get()) }
     viewModel { SplashViewModel(get()) }
+    viewModel { AddRecordViewModel(get() , get() , get()) }
 
 }

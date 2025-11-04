@@ -8,6 +8,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.voca.core.presentation.components.SplashScreen
+import com.example.voca.feature.add_record.presentation.AddRecordScreen
 import com.example.voca.feature.auth.presentation.LoginScreen
 import com.example.voca.feature.home.presentation.HomeScreen
 
@@ -51,6 +52,11 @@ fun VocaNavGraph(
                     }
                 }
             )
+        }
+
+        composable<AddRecordScreen> {
+
+            AddRecordScreen()
         }
     }
 }
